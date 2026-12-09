@@ -16,17 +16,12 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Setup PDM
-        uses: pdm-project/setup-pdm@v4
-        with:
-          python-version: '3.12'
-
       - name: Install Dependencies
         working-directory: ./backend
         run: |
-          pdm install --no-lock
-          pdm run pip install pytest
+          python -m pip install --upgrade pip
+          pip install . pytest
 
       - name: Run Regression Test
         working-directory: ./backend
-        run: pdm run pytest tests/test_user.py
+        run: pytest tests/test_user.py
