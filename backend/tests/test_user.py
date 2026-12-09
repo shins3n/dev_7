@@ -31,3 +31,7 @@ def test_update_user_partial():
     assert upd.age == 21
     assert upd.name is None
     assert upd.male is None
+
+def test_user_info_age_update():
+    user = UserInfo(id=2, name="Daria", age=21, male=False)
+    assert user.age == 21
