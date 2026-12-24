@@ -6,7 +6,7 @@ from user_backend.schemas.user import CreateUser, UserInfo, UpdateUser
 def test_create_user_valid():
     user = CreateUser(name="Daria", age=20, male=False)
     assert user.name == "Daria"
-    assert user.age == 20
+    assert user.age == 999
     assert user.male is False
 
 
